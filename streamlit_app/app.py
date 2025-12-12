@@ -1,3 +1,7 @@
+import sys, os
+# Tambah path agar folder src bisa ditemukan Streamlit Cloud
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 import streamlit as st
 import pandas as pd
 from src.cbr import get_recommendation
@@ -61,13 +65,11 @@ if st.button("Cari Rekomendasi"):
     else:
         rekom = get_recommendation(df_filtered, user_prefs)
 
-        # --- PERBAIKAN INDEX AGAR URUT ---
         rekom = rekom.reset_index(drop=True)
         rekom.index = rekom.index + 1
 
         st.write("### Hasil Rekomendasi Wisata:")
 
-        # Tampilkan tabel
         st.dataframe(
             rekom[["nama", "tempat", "jenis", "harga", "rating"]]
         )
